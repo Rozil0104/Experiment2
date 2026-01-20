@@ -1,0 +1,64 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Simple Banking App</title>
+<style>
+  body {
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f2f2f2;
+  }
+  .bank {
+    background: white;
+    padding: 20px;
+    width: 280px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px gray;
+  }
+  input, button {
+    width: 90%;
+    padding: 8px;
+    margin: 5px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bank">
+  <h2>🏦 My Bank</h2>
+  <h3>Balance: ₹<span id="balance">1000</span></h3>
+
+  <input type="number" id="amount" placeholder="Enter amount">
+  <button onclick="deposit()">Deposit</button>
+  <button onclick="withdraw()">Withdraw</button>
+</div>
+
+<script>
+  let balance = 1000;
+
+  function deposit() {
+    let amt = Number(document.getElementById("amount").value);
+    if (amt > 0) {
+      balance += amt;
+      document.getElementById("balance").innerText = balance;
+    }
+  }
+
+  function withdraw() {
+    let amt = Number(document.getElementById("amount").value);
+    if (amt > 0 && amt <= balance) {
+      balance -= amt;
+      document.getElementById("balance").innerText = balance;
+    } else {
+      alert("Insufficient balance");
+    }
+  }
+</script>
+
+</body>
+</html>
